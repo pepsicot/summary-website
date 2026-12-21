@@ -1,0 +1,80 @@
+{
+  "id": "algo",
+  "name": "Основы алгоритмов",
+  "groups": [
+    [
+      "Сортировки",
+      [
+        ["s11", "sorting/bubble"],
+        ["s0", "sorting/bubble-early"],
+        ["s12", "sorting/bubble-bound"],
+        ["s3", "sorting/shaker"],
+        ["s13", "sorting/shaker-bound"],
+        ["s10", "sorting/odd-even"],
+        ["s8", "sorting/comb"],
+        ["s1", "sorting/selection"],
+        ["s2", "sorting/insertion"],
+        ["s14", "sorting/binary-insertion"],
+        ["s4", "sorting/shell"],
+        ["s5", "sorting/quick"],
+        ["s6", "sorting/merge"],
+        ["s7", "sorting/heap"],
+        ["s15", "sorting/intro"],
+        ["s16", "sorting/msd"],
+        ["s17", "sorting/lsd"]
+      ]
+    ],
+    [
+      "Основы алгоритмов",
+      [
+        ["cost", "theory/cost"],
+        ["inv", "theory/inv"],
+        ["rec", "theory/rec"],
+        ["binary", "theory/binary"],
+        ["parallel", "theory/parallel"]
+      ]
+    ],
+    [
+      "Основы C++ и Git",
+      [
+        ["ptr", "cpp/ptr"],
+        ["mem", "cpp/mem"],
+        ["git", "cpp/git"]
+      ]
+    ],
+    [
+      "Сборка и CMake",
+      [
+        ["compile", "cmake/compile"],
+        ["files", "cmake/files"],
+        ["cmake", "cmake/cmake"],
+        ["targets", "cmake/targets"],
+        ["bat", "cmake/bat"]
+      ]
+    ],
+    [
+      "Тестирование",
+      [
+        ["unit", "testing/unit"],
+        ["gtest", "testing/gtest"],
+        ["link", "testing/link"]
+      ]
+    ],
+    [
+      "Лабораторная работа",
+      [
+        ["lab", "lab/lab"],
+        ["setup", "lab/setup"],
+        ["linux", "lab/linux"],
+        ["bench", "lab/bench"]
+      ]
+    ],
+    [
+      "К экзамену",
+      [
+        ["exam", "exam/exam"],
+        ["s9", "exam/gnome"]
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "id": "setup",
+  "name": "Сборка библиотеки и тестов",
+  "intro": "В шаблоне от 16 ноября верхний CMakeLists.txt находится в src. В src/sort собираем динамическую библиотеку. В src/test создаём отдельный исполняемый файл на каждую реализацию. Ниже учебный вариант заполнения шаблона.",
+  "example": "Проект содержит соседние папки src и lib. В lib/googletest находится клон GoogleTest. В src/sort лежат sort.hpp и sort.cpp. Файл test_bubble_sort_classic.cpp из шаблона уже содержит main. В нём ещё нужно реализовать два тестовых случая.",
+  "q": "Зачем сортировкам SHARED?",
+  "answer": "Так требует README. Клиенты используют общую реализацию из динамической библиотеки. В Windows функции надо экспортировать, а DLL должна быть доступна загрузчику.",
+  "code": "# src/CMakeLists.txt\ncmake_minimum_required(VERSION 3.20)\nproject(Sorts LANGUAGES CXX)\nset(CMAKE_CXX_STANDARD 17)\nset(CMAKE_CXX_STANDARD_REQUIRED ON)\nset(CMAKE_RUNTIME_OUTPUT_DIRECTORY \"${CMAKE_BINARY_DIR}/bin\")\nset(SORT_LIB sorting)\nset(BUILD_GMOCK OFF CACHE BOOL \"\" FORCE)\nenable_testing()\nadd_subdirectory(../lib/googletest gtest-build)\nadd_subdirectory(sort)\nadd_subdirectory(test)\n# src/sort/CMakeLists.txt\nadd_library(${SORT_LIB} SHARED sort.cpp)\nset_target_properties(${SORT_LIB} PROPERTIES WINDOWS_EXPORT_ALL_SYMBOLS ON)\ntarget_include_directories(${SORT_LIB} PUBLIC \"${CMAKE_CURRENT_SOURCE_DIR}\")\n# src/test/CMakeLists.txt\nfunction(add_sort_test name)\n  add_executable(test_${name} test_${name}.cpp)\n  target_link_libraries(test_${name} PRIVATE gtest ${SORT_LIB})\n  add_test(NAME ${name} COMMAND test_${name})\nendfunction()\nadd_sort_test(bubble_sort_classic)",
+  "notes": [
+    "Первый фрагмент идёт в верхний файл внутри src.",
+    "Минимум для этого учебного примера.",
+    "Включаем компилятор C++.",
+    "Задаём стандарт для последующих целей.",
+    "Не разрешаем молча понижать стандарт.",
+    "В Windows помещаем DLL и тестовые программы рядом.",
+    "Сохраняем имя общей цели в переменной шаблона.",
+    "Отключаем сборку GoogleMock.",
+    "Включаем CTest в корневом каталоге.",
+    "Исходники вне src, поэтому задаём также каталог внутри дерева сборки.",
+    "Создаём библиотеку до подключения тестов.",
+    "Обрабатываем тестовые цели.",
+    "Второй фрагмент запиши в каталог sort.",
+    "Собираем динамическую библиотеку из реализаций.",
+    "Для поддерживаемых Windows-инструментов автоматизируем экспорт функций.",
+    "Потребители смогут подключить sort.hpp.",
+    "Третий фрагмент относится к тестам.",
+    "Определяем свою команду, чтобы избежать копирования блока.",
+    "Один исходник тестов и один исполняемый файл для данной сортировки.",
+    "Берём готовый main из своего файла, подключаем библиотеку gtest и сортировки.",
+    "Регистрируем запуск программы в CTest.",
+    "Завершаем определение.",
+    "Для нового алгоритма добавь аналогичный вызов после создания его файла."
+  ],
+  "source": 2,
+  "pic": 0,
+  "depth": [
+    [
+      "Какие файлы менять",
+      "В шаблоне уже есть объявления двух функций и пустые тела. Даже если такой проект успешно соберётся, исходный тест упадёт. Это ожидаемо, пока функция ничего не делает. Заполни реализацию в пространстве имён biv и проверь первый тест до добавления остальных."
+    ],
+    [
+      "Как читать пример ниже",
+      "Это три разных файла. Строки с # src/ отмечают границы фрагментов. Корневой сценарий управляет подпроектами. В sort объявляется цель библиотеки, в test — потребители этой цели. Внизу можно раскрыть исходный CMakeLists.txt преподавателя для сравнения."
+    ],
+    [
+      "Что происходит при подстановке",
+      "Вызов add_sort_test(bubble_sort_classic) создаёт test_bubble_sort_classic из одноимённого .cpp. Значение SORT_LIB раскрывается в sorting. Ни один .cpp с алгоритмами не должен компилироваться второй раз в составе тестового файла."
+    ],
+    [
+      "Как диагностировать ошибку",
+      "Если CMake не видит lib/googletest, проверь расположение клона. Если компилятор не находит sort.hpp, проверь PUBLIC и связь с sorting. Если функция объявлена, но ссылка не разрешается, сравни имена, namespace, типы и экспорт. Если DLL не найдена при запуске, проверь папку bin."
+    ]
+  ],
+  "sources": [
+    "src/sort/sort.hpp",
+    "src/test/CMakeLists.txt",
+    "src/test/test_bubble_sort_classic.cpp"
+  ]
+}
